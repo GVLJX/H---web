@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LO-web · 课程学习成果展示</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #0b0f16;
+  --bg-card: #131a24;
+  --bg-card-hover: #192231;
+  --bg-surface: #0f151f;
+  --text-primary: #ede7db;
+  --text-secondary: #9a9484;
+  --text-muted: #5e5a50;
+  --gold: #bfa46b;
+  --gold-light: #d4c08c;
+  --gold-dim: #8b7548;
+  --teal: #5a8f7b;
+  --teal-dim: #3d6154;
+  --burgundy: #8b3a4a;
+  --border: #1e2a38;
+  --border-light: #253242;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(191, 164, 107, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 60%, rgba(90, 143, 123, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(139, 58, 74, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Layout ─── */
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── Sidebar ─── */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 260px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  padding: 40px 28px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: transform var(--transition-slow);
+}
+
+.sidebar-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.sidebar-logo span { color: var(--text-primary); font-weight: 400; }
+
+.sidebar-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+
+.sidebar-nav { list-style: none; flex: 1; }
+
+.sidebar-nav li { margin-bottom: 4px; }
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+}
+
+.sidebar-nav a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: var(--gold);
+  border-radius: 0 2px 2px 0;
+  transition: height var(--transition);
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+.sidebar-nav a.active::before { height: 60%; }
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.6;
+  transition: opacity var(--transition);
+  flex-shrink: 0;
+}
+
+.sidebar-nav a:hover .nav-icon,
+.sidebar-nav a.active .nav-icon { opacity: 1; }
+
+.sidebar-footer {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.theme-toggle:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold-light);
+}
+
+.theme-toggle svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* ─── Main Content ─── */
+.main {
+  margin-left: 260px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ─── Section Styles ─── */
+.section {
+  padding: 80px 60px;
+  max-width: 1100px;
+}
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.section-line {
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+  margin-top: 16px;
+  border-radius: 1px;
+}
+
+/* ─── Hero / Personal Info ─── */
+.hero {
+  padding: 80px 60px 60px;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-content { max-width: 580px; }
+
+.hero-greeting {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: 3.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.hero-name em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.hero-role {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 28px;
+}
+
+.hero-stat {
+  text-align: left;
+}
+
+.hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+.hero-visual {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--border-light);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% { border-color: var(--border-light); }
+  50% { border-color: var(--gold-dim); }
+}
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-hover) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar-initials {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.avatar-decoration {
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+  width: 50px;
+  height: 50px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(191, 164, 107, 0.25);
+}
+
+.avatar-decoration svg { width: 24px; height: 24px; color: var(--bg-deep); }
+
+/* ─── Personal Info Card Grid ─── */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  transition: var(--transition);
+}
+
+.info-card:hover {
+  border-color: var(--border-light);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.info-card-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.info-card-value {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ─── Skill Tags ─── */
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tag {
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: var(--transition);
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-tag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.skill-tag:hover {
+  border-color: var(--gold-dim);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.skill-tag.active {
+  border-color: var(--gold);
+  background: rgba(191, 164, 107, 0.1);
+  color: var(--gold-light);
+  box-shadow: 0 0 0 1px rgba(191, 164, 107, 0.2);
+}
+
+.skill-tag .tag-count {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+.skill-tag.active .tag-count { color: var(--gold-dim); }
+
+/* ─── Mode Toggle ─── */
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: var(--transition);
+  font-family: var(--font-body);
+}
+
+.mode-toggle:hover {
+  border-color: var(--teal-dim);
+  color: #7db8a2;
+}
+
+.mode-toggle.multi {
+  border-color: rgba(90, 143, 123, 0.3);
+  background: rgba(90, 143, 123, 0.08);
+  color: #7db8a2;
+}
+
+.mode-toggle.single {
+  border-color: rgba(191, 164, 107, 0.3);
+  background: rgba(191, 164, 107, 0.08);
+  color: var(--gold-light);
+}
+
+/* ─── Course Cards ─── */
+.courses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.course-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.course-card:hover {
+  border-color: var(--border-light);
+  background: var(--bg-card-hover);
+}
+
+.course-card.filtered-out {
+  opacity: 0.2;
+  pointer-events: none;
+  transform: scale(0.98);
+}
+
+.course-header {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.course-index {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold-dim);
+  min-width: 40px;
+  text-align: center;
+}
+
+.course-info { flex: 1; min-width: 0; }
+
+.course-name {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.course-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 16px;
+}
+
+.course-grade {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: rgba(191, 164, 107, 0.1);
+  color: var(--gold-light);
+  border: 1px solid rgba(191, 164, 107, 0.15);
+  white-space: nowrap;
+}
+
+.course-grade.excellent { background: rgba(90, 143, 123, 0.12); color: #7db8a2; border-color: rgba(90, 143, 123, 0.2); }
+
+.course-expand {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: transform var(--transition);
+  flex-shrink: 0;
+}
+
+.course-card.open .course-expand { transform: rotate(180deg); color: var(--gold); }
+
+.course-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.course-card.open .course-details {
+  max-height: 300px;
+  padding: 0 24px 20px;
+}
+
+.course-detail-inner {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.course-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.course-outcomes h4 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.outcome-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.outcome-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.course-tag {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.04);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* ─── Achievements ─── */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.achievement-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--teal));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.achievement-card:hover {
+  border-color: var(--border-light);
+  background: var(--bg-card-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.achievement-card:hover::before { opacity: 1; }
+
+.achievement-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+}
+
+.achievement-icon.gold { background: rgba(191, 164, 107, 0.12); }
+.achievement-icon.teal { background: rgba(90, 143, 123, 0.12); }
+.achievement-icon.burgundy { background: rgba(139, 58, 74, 0.12); }
+
+.achievement-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.achievement-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.achievement-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.achievement-card.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.achievement-card.featured .achievement-icon {
+  width: 64px;
+  height: 64px;
+  font-size: 1.8rem;
+  margin-bottom: 0;
+}
+
+/* ─── Filter Bar ─── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.filter-search {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 10px 18px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  width: 260px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.filter-search::placeholder { color: var(--text-muted); }
+
+.filter-search:focus {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 3px rgba(191, 164, 107, 0.08);
+}
+
+.filter-clear {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 8px 14px;
+  border-radius: 100px;
+  transition: var(--transition);
+  font-family: var(--font-body);
+}
+
+.filter-clear:hover { color: var(--gold-light); }
+
+.filter-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(191, 164, 107, 0.06);
+  border: 1px solid rgba(191, 164, 107, 0.12);
+  font-size: 0.82rem;
+  color: var(--gold-light);
+}
+
+.filter-status .filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 100px;
+  background: rgba(191, 164, 107, 0.15);
+  color: var(--gold-light);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-status .filter-tag:hover { background: rgba(191, 164, 107, 0.25); }
+
+.filter-status .filter-tag .remove { font-size: 0.7rem; opacity: 0.7; margin-left: 2px; }
+
+.filter-status .filter-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.filter-status .filter-count strong { color: var(--gold-light); }
+
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.no-results strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+/* ─── Footer ─── */
+.footer {
+  margin-left: 260px;
+  padding: 40px 60px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ─── Section Toggle ─── */
+.content-section {
+  display: none;
+  min-height: calc(100vh - 80px);
+}
+
+.content-section.active {
+  display: block;
+  animation: sectionFadeIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero.content-section.active { display: grid; }
+
+@keyframes sectionFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Mobile Nav Toggle ─── */
+.mobile-nav-toggle {
+  display: none;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 200;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .footer { margin-left: 0; }
+  .mobile-nav-toggle { display: flex; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 60px 28px 40px;
+    gap: 32px;
+  }
+
+  .hero-visual { width: 140px; height: 140px; order: -1; }
+  .hero-name { font-size: 2.6rem; }
+  .hero-stats { gap: 20px; }
+  .hero-stat-value { font-size: 1.5rem; }
+
+  .section { padding: 48px 28px; }
+  .section-title { font-size: 2rem; }
+  .info-grid { grid-template-columns: 1fr 1fr; }
+  .achievements-grid { grid-template-columns: 1fr; }
+  .achievement-card.featured { grid-template-columns: 1fr; }
+  .course-detail-inner { grid-template-columns: 1fr; }
+  .filter-search { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .hero-name { font-size: 2rem; }
+  .section-title { font-size: 1.6rem; }
+  .info-grid { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; gap: 16px; }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+/* ─── Selection ─── */
+::selection { background: rgba(191, 164, 107, 0.25); color: var(--text-primary); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ─── Sidebar ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">LO<span>-web</span></div>
+    <div class="sidebar-subtitle">Learning Outcomes</div>
+    <nav>
+      <ul class="sidebar-nav">
+        <li><a href="#hero" class="active" data-section="hero">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/></svg>
+          个人主页
+        </a></li>
+        <li><a href="#info" data-section="info">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+          基本信息
+        </a></li>
+        <li><a href="#skills" data-section="skills">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9"/></svg>
+          技能标签
+        </a></li>
+        <li><a href="#courses" data-section="courses">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          课程列表
+        </a></li>
+        <li><a href="#achievements" data-section="achievements">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15 14l-3 3-3-3"/><line x1="12" y1="11" x2="12" y2="22"/></svg>
+          成果展示
+        </a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        主题切换
+      </button>
+    </div>
+  </aside>
+
+  <!-- ─── Mobile Toggle ─── -->
+  <button class="mobile-nav-toggle" id="mobileToggle" onclick="toggleMobileNav()" aria-label="菜单">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+
+  <!-- ─── Main Content ─── -->
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero content-section active" id="hero">
+      <div class="hero-content">
+        <div class="hero-greeting">Learning Outcomes Portfolio</div>
+        <h1 class="hero-name">黄<em>丽丹</em></h1>
+        <p class="hero-role">英语 · 2024级本科生</p>
+        <p class="hero-role">课程 · AI编程课</p>
+        <p style="color:var(--text-secondary);font-size:0.9rem;max-width:440px;line-height:1.7;">
+          专注于人工智能与软件工程方向，热爱开源技术与工程实践。通过系统化的课程学习与项目实战，持续构建扎实的技术能力体系。
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-value" data-count="16">16</div>
+            <div class="hero-stat-label">完成课程</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value" data-count="3.9">3.9</div>
+            <div class="hero-stat-label">平均绩点</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value" data-count="5">5</div>
+            <div class="hero-stat-label">项目成果</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="avatar-ring"></div>
+        <div class="avatar-inner">
+          <span class="avatar-initials">黄</span>
+          <div class="avatar-decoration">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Info -->
+    <section class="section content-section" id="info">
+      <div class="section-header">
+        <div class="section-label">About</div>
+        <h2 class="section-title">基本信息</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="info-grid" id="infoGrid"><!-- JS populated --></div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section content-section" id="skills">
+      <div class="section-header">
+        <div class="section-label">Skills</div>
+        <h2 class="section-title">技能标签</h2>
+        <div class="section-line"></div>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:12px;">点击标签筛选关联课程与成果</p>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <button class="mode-toggle" id="modeToggle" onclick="toggleSelectMode()">
+          <span id="modeIcon">⊞</span>
+          <span id="modeLabel">多选模式</span>
+        </button>
+      </div>
+      <div class="skills-container" id="skillTags">
+        <!-- JS populated -->
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section class="section content-section" id="courses">
+      <div class="section-header">
+        <div class="section-label">Courses</div>
+        <h2 class="section-title">课程列表</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="filter-bar">
+        <input type="text" class="filter-search" id="courseSearch" placeholder="搜索课程名称..." oninput="filterCourses()">
+        <button class="filter-clear" id="filterClear" onclick="clearFilters()" style="display:none;">清除筛选</button>
+      </div>
+      <div class="filter-status" id="filterStatus" style="display:none;"></div>
+      <div class="courses-list" id="coursesList">
+        <!-- JS populated -->
+      </div>
+      <div class="no-results" id="noResults" style="display:none;">
+        <strong>未找到匹配的课程</strong>
+        尝试调整筛选条件或搜索关键词
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="section content-section" id="achievements">
+      <div class="section-header">
+        <div class="section-label">Achievements</div>
+        <h2 class="section-title">成果展示</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="achievements-grid" id="achievementsGrid">
+        <!-- JS populated -->
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer" id="pageFooter" style="display:none;">
+  <span class="footer-brand">LO-web</span>
+  <span>&copy; 2024 Learning Outcomes Portfolio. 课程学习成果展示平台.</span>
+</footer>
+
+<script>
+// ─── Data ───
+const personalInfo = {
+  学号: '124605xxxx',
+  姓名: '黄丽丹',
+  院系: '外国语学院',
+  专业: '英语',
+  课程: 'AI编程课',
+  入学年份: '2024年9月',
+  邮箱: 'huangld@stu.edu.cn',
+  导师: '周化钢 · AI编程'
+};
+
+const courses = [
+  {
+    id: 1, name: '数据结构与算法', semester: '2024年春', instructor: '王教授',
+    grade: 'A', gradeClass: 'excellent',
+    desc: '系统学习了线性表、树、图等核心数据结构，掌握了分治、动态规划、贪心等经典算法设计范式。',
+    outcomes: ['实现红黑树与B+树数据结构', '完成图算法可视化项目', 'LeetCode 300+题目训练'],
+    skills: ['C++', '算法', '数据结构']
+  },
+  {
+    id: 2, name: '机器学习导论', semester: '2024年春', instructor: '李教授',
+    grade: 'A-', gradeClass: 'excellent',
+    desc: '覆盖监督学习、无监督学习与强化学习基础理论，结合scikit-learn与PyTorch进行实践。',
+    outcomes: ['完成图像分类CNN模型训练', '实现推荐系统协同过滤算法', 'Kaggle竞赛Top 15%'],
+    skills: ['Python', '机器学习', 'PyTorch']
+  },
+  {
+    id: 3, name: '操作系统', semester: '2024年秋', instructor: '陈教授',
+    grade: 'B+', gradeClass: '',
+    desc: '深入理解进程管理、内存管理、文件系统与I/O子系统，基于xv6进行内核实验。',
+    outcomes: ['实现简易Shell解释器', 'xv6进程调度器优化', '编写内存分配器(malloc)'],
+    skills: ['C', 'Linux', '操作系统']
+  },
+  {
+    id: 4, name: '数据库系统', semester: '2024年秋', instructor: '赵教授',
+    grade: 'A', gradeClass: 'excellent',
+    desc: '学习关系代数、SQL优化、事务与并发控制、索引结构，实践PostgreSQL与Redis。',
+    outcomes: ['设计校园选课数据库Schema', 'SQL查询性能调优项目', '实现简易B+树索引'],
+    skills: ['SQL', 'Python', '数据库']
+  },
+  {
+    id: 5, name: 'Web前端开发', semester: '2025年春', instructor: '刘教授',
+    grade: 'A', gradeClass: 'excellent',
+    desc: '掌握HTML/CSS/JavaScript核心技术与React生态，学习现代前端工程化实践。',
+    outcomes: ['开发课程评价SPA应用', '实现响应式组件库', '前端性能优化实践'],
+    skills: ['JavaScript', 'React', 'CSS']
+  },
+  {
+    id: 6, name: '计算机网络', semester: '2025年春', instructor: '周教授',
+    grade: 'B+', gradeClass: '',
+    desc: '学习TCP/IP协议栈、HTTP/3、网络安全基础，通过Wireshark与Socket编程实践。',
+    outcomes: ['实现简易HTTP服务器', 'TCP拥塞控制仿真实验', '网络抓包分析报告'],
+    skills: ['Python', 'Linux', '计算机网络']
+  },
+  {
+    id: 7, name: '深度学习', semester: '2025年秋', instructor: '李教授',
+    grade: 'A-', gradeClass: 'excellent',
+    desc: '学习CNN、RNN、Transformer架构，掌握模型训练、调优与部署的完整流程。',
+    outcomes: ['实现Transformer翻译模型', 'GAN图像生成项目', '模型量化与部署实践'],
+    skills: ['Python', 'PyTorch', '机器学习']
+  },
+  {
+    id: 8, name: '软件工程', semester: '2025年秋', instructor: '孙教授',
+    grade: 'A', gradeClass: 'excellent',
+    desc: '学习敏捷开发、设计模式、CI/CD与代码质量保障，完成团队协作项目。',
+    outcomes: ['团队开发在线评测系统', '编写单元测试与集成测试', '搭建GitLab CI/CD流水线'],
+    skills: ['Java', 'Git', '设计模式']
+  },
+  {
+    id: 9, name: 'Python程序设计', semester: '2023年秋', instructor: '黄教授',
+    grade: 'A', gradeClass: 'excellent',
+    desc: '从基础语法到高级特性，涵盖函数式编程、面向对象、异步IO与常用标准库。',
+    outcomes: ['开发自动化测试框架', '实现RESTful API服务', '编写数据处理脚本工具'],
+    skills: ['Python']
+  },
+  {
+    id: 10, name: '算法设计与分析', semester: '2024年秋', instructor: '王教授',
+    grade: 'A-', gradeClass: 'excellent',
+    desc: '深入学习NP完全性、近似算法、随机算法与在线算法，培养算法设计思维。',
+    outcomes: ['TSP近似算法实现', '随机化快速排序分析', '在线调度问题研究'],
+    skills: ['C++', '算法', '数据结构']
+  },
+  {
+    id: 11, name: 'Linux系统管理', semester: '2024年春', instructor: '陈教授',
+    grade: 'B+', gradeClass: '',
+    desc: '学习Shell脚本、系统服务管理、网络配置、安全加固与自动化运维。',
+    outcomes: ['编写批量运维Shell脚本', '搭建LAMP服务环境', '配置iptables防火墙规则'],
+    skills: ['Linux', 'C', '操作系统']
+  },
+  {
+    id: 12, name: '深度学习实战', semester: '2025年秋', instructor: '李教授',
+    grade: 'A', gradeClass: 'excellent',
+    desc: '基于PyTorch实现目标检测、语义分割、GAN与NLP模型，注重工程落地。',
+    outcomes: ['YOLO目标检测模型训练', 'BERT文本分类微调', '模型TensorRT部署优化'],
+    skills: ['Python', 'PyTorch', '机器学习']
+  },
+  {
+    id: 13, name: '前端框架实战', semester: '2025年春', instructor: '刘教授',
+    grade: 'A-', gradeClass: 'excellent',
+    desc: '深入学习React Hooks、状态管理、SSR与微前端架构，完成企业级项目实战。',
+    outcomes: ['开发低代码表单设计器', '实现SSR博客系统', '组件库NPM发布'],
+    skills: ['JavaScript', 'React', 'CSS']
+  },
+  {
+    id: 14, name: 'Java企业级开发', semester: '2025年秋', instructor: '孙教授',
+    grade: 'B+', gradeClass: '',
+    desc: '学习Spring Boot、MyBatis、微服务架构与消息队列，完成电商系统实战。',
+    outcomes: ['开发订单管理系统', '实现分布式事务方案', 'Docker容器化部署'],
+    skills: ['Java', '设计模式', 'SQL']
+  },
+  {
+    id: 15, name: '网络安全基础', semester: '2025年春', instructor: '周教授',
+    grade: 'A-', gradeClass: 'excellent',
+    desc: '学习密码学基础、Web安全、渗透测试与防御技术，通过CTF实战提升技能。',
+    outcomes: ['完成XSS/SQL注入攻防实验', 'RSA加密算法实现', 'CTF竞赛团队二等奖'],
+    skills: ['Python', 'Linux', '计算机网络']
+  },
+  {
+    id: 16, name: 'Git与团队协作', semester: '2023年秋', instructor: '林教授',
+    grade: 'A', gradeClass: 'excellent',
+    desc: '学习Git分支模型、代码审查流程、CI/CD集成与敏捷团队协作最佳实践。',
+    outcomes: ['制定团队Git Flow规范', '搭建Code Review流程', 'GitHub Actions自动化'],
+    skills: ['Git', 'Linux']
+  }
+];
+
+const achievements = [
+  {
+    icon: '🏆', iconClass: 'gold', featured: true,
+    title: '全国大学生程序设计竞赛 金奖',
+    date: '2024.11',
+    desc: '在CCPC全国邀请赛中与团队协作解决12道算法难题，获得金奖排名。展现了扎实的算法功底与团队合作能力。',
+    skills: ['C++', '算法', '数据结构']
+  },
+  {
+    icon: '📜', iconClass: 'teal', featured: false,
+    title: 'AWS Certified Cloud Practitioner',
+    date: '2025.03',
+    desc: '通过AWS云从业者认证，掌握云计算核心概念、AWS服务与计费模式。',
+    skills: ['Linux', '计算机网络']
+  },
+  {
+    icon: '🎓', iconClass: 'burgundy', featured: false,
+    title: '校级优秀学生奖学金',
+    date: '2024.12',
+    desc: '因学业成绩优异（GPA 3.8/4.0）获得校级一等奖学金。'
+  },
+  {
+    icon: '💡', iconClass: 'teal', featured: false,
+    title: '开源贡献者 — Apache Project',
+    date: '2025.05',
+    desc: '为Apache开源项目提交了6个PR并被合并，涉及性能优化与文档完善。',
+    skills: ['Git', 'Java']
+  },
+  {
+    icon: '📝', iconClass: 'gold', featured: false,
+    title: '学术论文发表',
+    date: '2025.06',
+    desc: '以第一作者身份在CCF-B类会议发表关于图神经网络优化的学术论文。',
+    skills: ['Python', 'PyTorch', '机器学习']
+  }
+];
+
+const allSkills = [...new Set(courses.flatMap(c => c.skills))]
+  .sort((a, b) => {
+    const ca = courses.filter(c => c.skills.includes(b)).length - courses.filter(c => c.skills.includes(a)).length;
+    return ca || a.localeCompare(b, 'zh');
+  });
+
+let activeSkills = new Set();
+let searchQuery = '';
+let multiSelect = true;
+
+// ─── Render Info ───
+function renderInfo() {
+  const container = document.getElementById('infoGrid');
+  container.innerHTML = Object.entries(personalInfo).map(([label, value]) => `
+    <div class="info-card">
+      <div class="info-card-label">${label}</div>
+      <div class="info-card-value">${value}</div>
+    </div>
+  `).join('');
+}
+
+// ─── Render Skills ───
+function renderSkills() {
+  const container = document.getElementById('skillTags');
+  container.innerHTML = allSkills.map(skill => {
+    const count = courses.filter(c => c.skills.includes(skill)).length;
+    return `<span class="skill-tag${activeSkills.has(skill) ? ' active' : ''}" data-skill="${skill}" onclick="toggleSkill('${skill}')">${skill}<span class="tag-count">${count}</span></span>`;
+  }).join('');
+}
+
+// ─── Render Courses ───
+function renderCourses(filteredCourses) {
+  const container = document.getElementById('coursesList');
+  const allFiltered = activeSkills.size > 0
+    ? courses.filter(c => c.skills.some(s => activeSkills.has(s)))
+    : courses;
+
+  const display = (filteredCourses || allFiltered).filter(c => allFiltered.includes(c));
+
+  container.innerHTML = display.map((c, i) => `
+    <div class="course-card" data-course-id="${c.id}" onclick="toggleCourse(${c.id})">
+      <div class="course-header">
+        <div class="course-index">${String(i + 1).padStart(2, '0')}</div>
+        <div class="course-info">
+          <div class="course-name">${c.name}</div>
+          <div class="course-meta">
+            <span>${c.semester}</span>
+            <span>${c.instructor}</span>
+          </div>
+        </div>
+        <div class="course-grade${c.gradeClass ? ' ' + c.gradeClass : ''}">${c.grade}</div>
+        <div class="course-expand">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="course-details">
+        <div class="course-detail-inner">
+          <div class="course-desc">${c.desc}</div>
+          <div>
+            <div class="course-outcomes">
+              <h4>学习成果</h4>
+              ${c.outcomes.map(o => `<div class="outcome-item">${o}</div>`).join('')}
+            </div>
+            <div class="course-tags">
+              ${c.skills.map(s => `<span class="course-tag">${s}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('noResults').style.display = display.length === 0 ? 'block' : 'none';
+  updateFilterClear();
+  updateFilterStatus(display.length);
+}
+
+function updateFilterStatus(count) {
+  const el = document.getElementById('filterStatus');
+  if (activeSkills.size === 0 && !searchQuery) {
+    el.style.display = 'none';
+    return;
+  }
+  el.style.display = 'flex';
+  const tags = [...activeSkills].map(s =>
+    `<span class="filter-tag" onclick="toggleSkill('${s}')">${s}<span class="remove">×</span></span>`
+  ).join('');
+  const queryHint = searchQuery ? ` 关键词"${searchQuery}"` : '';
+  el.innerHTML = `${tags}<span class="filter-count">筛选到 <strong>${count}</strong> / ${courses.length} 门课程${queryHint}</span>`;
+}
+
+// ─── Render Achievements ───
+function renderAchievements() {
+  const container = document.getElementById('achievementsGrid');
+  const filtered = activeSkills.size > 0
+    ? achievements.filter(a => a.skills && a.skills.some(s => activeSkills.has(s)))
+    : achievements;
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="no-results" style="display:block;"><strong>未找到匹配的成果</strong>尝试调整技能标签筛选条件</div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(a => `
+    <div class="achievement-card${a.featured ? ' featured' : ''}">
+      <div class="achievement-icon ${a.iconClass}">${a.icon}</div>
+      <div>
+        <div class="achievement-title">${a.title}</div>
+        <div class="achievement-date">${a.date}</div>
+        <div class="achievement-desc">${a.desc}</div>
+        ${a.skills ? `<div class="course-tags" style="margin-top:8px;">${a.skills.map(s => `<span class="course-tag">${s}</span>`).join('')}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── Toggle Course Details ───
+function toggleCourse(id) {
+  const card = document.querySelector(`[data-course-id="${id}"]`);
+  card.classList.toggle('open');
+}
+
+// ─── Toggle Skill Filter ───
+function toggleSkill(skill) {
+  if (multiSelect) {
+    if (activeSkills.has(skill)) {
+      activeSkills.delete(skill);
+    } else {
+      activeSkills.add(skill);
+    }
+  } else {
+    activeSkills.clear();
+    activeSkills.add(skill);
+  }
+  renderSkills();
+  filterCourses();
+  renderAchievements();
+}
+
+// ─── Filter Courses ───
+function filterCourses() {
+  searchQuery = document.getElementById('courseSearch').value.toLowerCase();
+  let filtered = activeSkills.size > 0
+    ? courses.filter(c => c.skills.some(s => activeSkills.has(s)))
+    : [...courses];
+  if (searchQuery) {
+    filtered = filtered.filter(c =>
+      c.name.toLowerCase().includes(searchQuery) ||
+      c.desc.toLowerCase().includes(searchQuery) ||
+      c.skills.some(s => s.toLowerCase().includes(searchQuery))
+    );
+  }
+  renderCourses(filtered);
+  updateFilterClear();
+}
+
+// ─── Clear Filters ───
+function clearFilters() {
+  activeSkills.clear();
+  searchQuery = '';
+  document.getElementById('courseSearch').value = '';
+  renderSkills();
+  filterCourses();
+  renderAchievements();
+}
+
+// ─── Update Clear Button ───
+function updateFilterClear() {
+  const btn = document.getElementById('filterClear');
+  btn.style.display = (activeSkills.size > 0 || searchQuery) ? 'inline-block' : 'none';
+}
+
+// ─── Toggle Select Mode ───
+function toggleSelectMode() {
+  multiSelect = !multiSelect;
+  const btn = document.getElementById('modeToggle');
+  const icon = document.getElementById('modeIcon');
+  const label = document.getElementById('modeLabel');
+  if (multiSelect) {
+    btn.className = 'mode-toggle multi';
+    icon.textContent = '⊞';
+    label.textContent = '多选模式';
+  } else {
+    btn.className = 'mode-toggle single';
+    icon.textContent = '⊙';
+    label.textContent = '单选模式';
+  }
+  if (!multiSelect && activeSkills.size > 1) {
+    const first = [...activeSkills][0];
+    activeSkills.clear();
+    activeSkills.add(first);
+    renderSkills();
+    filterCourses();
+  }
+}
+
+// ─── Theme Toggle ───
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  const root = document.documentElement;
+  if (isDark) {
+    root.style.setProperty('--bg-deep', '#0b0f16');
+    root.style.setProperty('--bg-card', '#131a24');
+    root.style.setProperty('--bg-card-hover', '#192231');
+    root.style.setProperty('--bg-surface', '#0f151f');
+    root.style.setProperty('--text-primary', '#ede7db');
+    root.style.setProperty('--text-secondary', '#9a9484');
+    root.style.setProperty('--text-muted', '#5e5a50');
+    root.style.setProperty('--border', '#1e2a38');
+    root.style.setProperty('--border-light', '#253242');
+  } else {
+    root.style.setProperty('--bg-deep', '#f8f6f1');
+    root.style.setProperty('--bg-card', '#ffffff');
+    root.style.setProperty('--bg-card-hover', '#faf9f5');
+    root.style.setProperty('--bg-surface', '#f3f0e8');
+    root.style.setProperty('--text-primary', '#1a1a1a');
+    root.style.setProperty('--text-secondary', '#5c5548');
+    root.style.setProperty('--text-muted', '#9a9484');
+    root.style.setProperty('--border', '#e5dfd0');
+    root.style.setProperty('--border-light', '#d8d1c0');
+  }
+}
+
+// ─── Mobile Nav ───
+function toggleMobileNav() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ─── Section Navigation ───
+function navigateTo(sectionId) {
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(sectionId);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.sidebar-nav a').forEach(link => {
+    link.classList.toggle('active', link.dataset.section === sectionId);
+  });
+  document.getElementById('sidebar').classList.remove('open');
+  const footer = document.getElementById('pageFooter');
+  footer.style.display = sectionId === 'achievements' ? 'flex' : 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── Init ───
+function init() {
+  renderInfo();
+  renderSkills();
+  renderCourses();
+  renderAchievements();
+}
+
+window.addEventListener('DOMContentLoaded', init);
+
+// Nav click handlers
+document.querySelectorAll('.sidebar-nav a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    navigateTo(link.dataset.section);
+  });
+});
+</script>
+
+</body>
+</html>
